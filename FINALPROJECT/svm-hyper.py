@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 import pandas as pd 
 import pickle
 
-df = pd.read_csv("D:/Coding/jptNB/HocMayThongKe/DoAn/archive/IMDB_preprocessing.csv")
+df = pd.read_csv("archive/IMDB_preprocessing.csv")
 
 X = df["review"]
 y = df["sentiment"]
@@ -36,7 +36,7 @@ print("Best test score: ", grid_search.score(X_test, y_test))
 vect = grid_search.best_estimator_["tfidf"]
 clf = grid_search.best_estimator_["clf"]
 
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/hyperparameters/vect_linearSVC.pkl", "wb") as f:
+with open("hyperparameters/vect_linearSVC.pkl", "wb") as f:
     pickle.dump(vect, f)
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/hyperparameters/clf_LinearSVC.pkl", "wb") as f:
+with open("hyperparameters/clf_LinearSVC.pkl", "wb") as f:
     pickle.dump(clf, f)

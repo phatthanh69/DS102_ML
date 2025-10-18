@@ -6,7 +6,14 @@ st.set_page_config(
     page_icon="🏠",
     layout="wide",
 )
-imdb = Image.open("D:/Coding/jptnb/hocmaythongke/doan/Web_page/images/imdb.png")
+
+# Initialize session state variables for other pages
+if "text" not in st.session_state:
+    st.session_state.text = ""
+if "clean_text" not in st.session_state:
+    st.session_state.clean_text = ""
+
+imdb = Image.open("images/imdb.png")
 st.image(imdb, width=100)
 st.write("# IMDB Movie Reviews Sentiment Analysis 🎬")
 
@@ -21,7 +28,7 @@ st.markdown(
 
     **👈 Select a demo from the sidebar** to see some examples
     ### About our dataset
-    - Check out [Kaggle 💾](https://shorturl.at/aiqxS)
+    - Check out [Kaggle ](https://shorturl.at/aiqxS)
 
     - IMDB dataset having 50K movie reviews for natural language processing or Text analytics.
     - This is a dataset for binary sentiment classification containing substantially more data than previous benchmark datasets. 

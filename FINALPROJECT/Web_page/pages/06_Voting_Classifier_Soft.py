@@ -1,8 +1,18 @@
+import sys
+import os
+import importlib.util
+
+# Load preprocessing module from FINALPROJECT directory (2 levels up from pages)
+project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+spec = importlib.util.spec_from_file_location("preprocessing", os.path.join(project_dir, "preprocessing.py"))
+preprocessing = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(preprocessing)
+data_preprocessing = preprocessing.data_preprocessing
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.ensemble import VotingClassifier
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.model_selection import train_test_split
-from preprocessing import data_preprocessing
 import pickle
 import streamlit as st
 
@@ -11,9 +21,9 @@ st.set_page_config(
     page_icon="🧪",
     layout="wide",
 )
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/vect.pkl", "rb") as f:
+with open("../models/vect.pkl", "rb") as f:
     vect = pickle.load(f)
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/voting_clf_soft.pkl", "rb") as f:
+with open("../models/voting_clf_soft.pkl", "rb") as f:
     vtclf = pickle.load(f)
 st.header("Voting Classifier")
 text = st.session_state.text
