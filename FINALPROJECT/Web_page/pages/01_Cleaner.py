@@ -1,10 +1,17 @@
+import sys
+import os
+import importlib.util
+
+# Load preprocessing module from FINALPROJECT directory (2 levels up from pages)
+project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+spec = importlib.util.spec_from_file_location("preprocessing", os.path.join(project_dir, "preprocessing.py"))
+preprocessing = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(preprocessing)
+data_preprocessing = preprocessing.data_preprocessing
+
 import pickle
 import streamlit as st
 from sklearn.feature_extraction.text import TfidfVectorizer
-import sys
-
-sys.path.append("D:\Coding\jptNB\HocMayThongKe\DoAn")
-from preprocessing import data_preprocessing
 
 
 st.set_page_config(
@@ -14,7 +21,7 @@ st.set_page_config(
 )
 text = st.session_state.text
 
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/vect.pkl", "rb") as f:
+with open("../models/vect.pkl", "rb") as f:
     vect = pickle.load(f)
 st.header("Type your text here and I will clean it for you 🧹")
 text = st.text_area("Type to change your text here")

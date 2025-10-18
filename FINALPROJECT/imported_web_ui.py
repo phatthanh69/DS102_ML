@@ -14,19 +14,19 @@ from sklearn.ensemble import VotingClassifier
 from sklearn.model_selection import train_test_split
 
 # import models_TEST from pickle files
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/svc.pkl", "rb") as f:
+with open("models/svc.pkl", "rb") as f:
     svc = pickle.load(f)
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/mnb.pkl", "rb") as f:
+with open("models/mnb.pkl", "rb") as f:
     mnb = pickle.load(f)
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/logreg.pkl", "rb") as f:
+with open("models/logreg.pkl", "rb") as f:
     lr = pickle.load(f)
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/voting_clf.pkl", "rb") as f:
+with open("models/voting_clf.pkl", "rb") as f:
     voting_clf = pickle.load(f)
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/xgb.pkl", "rb") as f:
+with open("models/xgb.pkl", "rb") as f:
     xgb = pickle.load(f)
 
 # import vectorizer path = "D:/Coding/jptNB/HocMayThongKe/DoAn/models_TEST/"
-with open("D:/Coding/jptNB/HocMayThongKe/DoAn/models/vect.pkl", "rb") as f:
+with open("models/vect.pkl", "rb") as f:
     vect = pickle.load(f)
 
 
